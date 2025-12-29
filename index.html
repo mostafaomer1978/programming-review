@@ -1,0 +1,1414 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>   أسئلة المراجعة الصف الاول الثانوى البرمجة والذكاء الاصطناعي - الفصل الدراسي الأول </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* أساسيات التصميم */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 0;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="rgba(255,255,255,0.05)" d="M0,0 L100,0 L100,100 Z" /></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            color: white;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #f1f1f1;
+        }
+        
+        .institution {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            display: inline-block;
+        }
+        
+        /* التبويبات */
+        .tabs-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: var(--light-color);
+            overflow-x: auto;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 18px 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+            white-space: nowrap;
+            color: var(--dark-color);
+        }
+        
+        .tab:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .tab.active {
+            background-color: white;
+            color: var(--secondary-color);
+            border-bottom: 4px solid var(--secondary-color);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* بطاقات الأسئلة */
+        .question-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--box-shadow);
+            border-left: 5px solid var(--secondary-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .question-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary-color), var(--primary-color));
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            line-height: 1.5;
+        }
+        
+        .answers-container {
+            margin-top: 15px;
+        }
+        
+        .answer-option {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            transition: var(--transition);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .answer-option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .answer-option.correct {
+            background-color: rgba(46, 204, 113, 0.2);
+            border-color: var(--success-color);
+            color: #155724;
+        }
+        
+        .answer-option.incorrect {
+            background-color: rgba(231, 76, 60, 0.2);
+            border-color: var(--accent-color);
+            color: #721c24;
+        }
+        
+        .true-false-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .true-false-btn {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+        
+        .true-btn {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+        
+        .false-btn {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+        }
+        
+        .true-btn:hover, .false-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .true-btn.selected {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+        
+        .false-btn.selected {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        
+        /* قسم المصطلحات العلمية */
+        .term-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            border-radius: var(--border-radius);
+            border-right: 5px solid var(--secondary-color);
+        }
+        
+        .term {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .definition {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #555;
+            padding-right: 15px;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 25px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+        
+        .copyright {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .copyright span {
+            color: var(--secondary-color);
+        }
+        
+        /* مؤشرات التقدم */
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 25px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .progress-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        /* تأثيرات خاصة */
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .difficulty-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .easy {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+        
+        .medium {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning-color);
+        }
+        
+        .hard {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .tab {
+                padding: 15px 10px;
+                font-size: 1rem;
+            }
+            
+            .question-card {
+                padding: 20px 15px;
+            }
+            
+            .true-false-options {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 1.6rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .tab-content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container header-content">
+            <h1 class="main-title">أسئلة المراجعة .... طريقك نحو النجاح</h1>
+            <p class="subtitle">منتظم وخدمات ومنازل</p> 
+            <div class="institution">
+                تحت إشراف توجيه الحاسب بإدارة ميت غمر التعليمية
+            </div>
+        </div>
+    </header>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- معلومات التقدم -->
+        <div class="progress-info">
+            <div class="progress-text">إجمالي الأسئلة: <span id="total-questions">79</span></div>
+            <div class="progress-text">تمت الإجابة على: <span id="answered-questions">0</span></div>
+            <div class="progress-text">الإجابات الصحيحة: <span id="correct-answers">0</span></div>
+        </div>
+        
+        <!-- التبويبات -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <div class="tab active" data-tab="true-false">صح وغلط (25 سؤال)</div>
+                <div class="tab" data-tab="multiple-choice">اختر الإجابة الصحيحة (30 سؤال)</div>
+                <div class="tab" data-tab="scientific-terms">المفهوم العلمي (24 مصطلح)</div>
+            </div>
+            
+            <!-- محتوى تبويب صح وغلط -->
+            <div class="tab-content active" id="true-false">
+                <h2 style="color: var(--primary-color); margin-bottom: 25px; text-align: center; font-size: 1.8rem;">
+                    <i class="fas fa-check-circle"></i> أسئلة الصح والخطأ
+                </h2>
+                
+                <!-- سيتم إضافة الأسئلة هنا عبر JavaScript -->
+                <div id="true-false-questions-container"></div>
+            </div>
+            
+            <!-- محتوى تبويب اختيار من متعدد -->
+            <div class="tab-content" id="multiple-choice">
+                <h2 style="color: var(--primary-color); margin-bottom: 25px; text-align: center; font-size: 1.8rem;">
+                    <i class="fas fa-list-ol"></i> أسئلة اختيار من متعدد
+                </h2>
+                
+                <!-- سيتم إضافة الأسئلة هنا عبر JavaScript -->
+                <div id="multiple-choice-questions-container"></div>
+            </div>
+            
+            <!-- محتوى تبويب المصطلحات العلمية -->
+            <div class="tab-content" id="scientific-terms">
+                <h2 style="color: var(--primary-color); margin-bottom: 25px; text-align: center; font-size: 1.8rem;">
+                    <i class="fas fa-graduation-cap"></i> المصطلحات العلمية
+                </h2>
+                
+                <!-- سيتم إضافة المصطلحات هنا عبر JavaScript -->
+                <div id="scientific-terms-container"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <p class="copyright">   <span> البرمجة والذكاء الاصطناعي - الصف الأول الثانوى - الفصل الدراسي الأول </span></p>
+            <p class="copyright" style="margin-top: 5px; font-size: 0.9rem;">All rights reserved ©® Design and programming by Mahmoud Mohamed</p>
+        </div>
+    </footer>
+    
+    <script>
+        // بيانات الأسئلة المستخرجة من الملف
+        const trueFalseQuestions = [
+            {
+                id: 1,
+                text: "البيانات هي حقائق تمثل بالأرقام أو الأحرف أو الرموز",
+                correctAnswer: true,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 2,
+                text: "المعلومات لها شكل مادي ثابت مثل الأشياء الملموسة",
+                correctAnswer: false,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 3,
+                text: "من خصائص المعلومات أنها تتحقق تمامًا بعد نشرها على الإنترنت",
+                correctAnswer: false,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 4,
+                text: "النصوص والصور من أمثلة وسائط الإعلام التعبيرية",
+                correctAnswer: true,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 5,
+                text: "المعلومات الثانوية دائمًا مطابقة تمامًا للأصلية",
+                correctAnswer: false,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 6,
+                text: "تشمل وسائط التسجيل الأوراق وأقراص DVD والتخزين السحابي",
+                correctAnswer: true,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 7,
+                text: "نظام ASCII يدعم جميع لغات العالم بما فيها اللغة العربية",
+                correctAnswer: false,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 8,
+                text: "الاستمرارية تعني إمكانية تخزين المعلومات بكميات كبيرة",
+                correctAnswer: true,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 9,
+                text: "وسائط النقل تشمل التلفزيون والراديو والإنترنت",
+                correctAnswer: true,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 10,
+                text: "التعليقات التشهيرية والتنمر الإلكتروني أفعال غير مقبولة أخلاقياً",
+                correctAnswer: true,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 11,
+                text: "البكسل هو أصغر وحدة تحدد شكل الصورة الرقمية حيث تعرض الصورة وفق ترتيب هذه الوحدات",
+                correctAnswer: true,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 12,
+                text: "استخدام الإنترنت أثناء المشي يعتبر عادة آمنة دائمًا",
+                correctAnswer: false,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 13,
+                text: "عند إنشاء كلمة مرور تفضل أن تكون قصيرة حتى يسهل تذكرها",
+                correctAnswer: false,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 14,
+                text: "وسائل التواصل الاجتماعي توفر منصات للتواصل بين الأفراد على الإنترنت",
+                correctAnswer: true,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 15,
+                text: "وسائل التواصل الاجتماعي تخلو تمامًا من أي مشاكل أو مخاطر",
+                correctAnswer: false,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 16,
+                text: "أخلاقيات المعلومات تساعد على الاستخدام المسؤول للمعلومات في العصر الرقمي",
+                correctAnswer: true,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 17,
+                text: "HDMI هو معيار الاتصال الذي ينقل الصوت والفيديو عبر كابل واحد",
+                correctAnswer: true,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 18,
+                text: "البريد الإلكتروني يعتبر من البيانات الشخصية الحساسة",
+                correctAnswer: true,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 19,
+                text: "نظام الموافقة المسبق يشترط أن يوافق المستخدم قبل جمع بياناته",
+                correctAnswer: true,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 20,
+                text: "نشر أو عرض صورة شخص يتطلب موافقتهم أو موافقة جميع من يظهرون فيها",
+                correctAnswer: true,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 21,
+                text: "حقوق الدعاية تهدف إلى حماية المصالح الاقتصادية للمشاهير",
+                correctAnswer: true,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 22,
+                text: "ترخيص مركز حماية البيانات الشخصية يمنح للشركات من الأفراد",
+                correctAnswer: false,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 23,
+                text: "لا يجوز جمع أو معالجة البيانات الشخصية إلا بموافقة صريحة من صاحبها",
+                correctAnswer: true,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 24,
+                text: "الحقوق المعنوية للمؤلف قابلة للتناول أو البيع",
+                correctAnswer: false,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 25,
+                text: "تسجيل براءة الاختراع يمنح صاحبها الحق في منع الآخرين من الاستغلال",
+                correctAnswer: true,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            }
+        ];
+
+        const multipleChoiceQuestions = [
+            {
+                id: 1,
+                text: "أي من البوابات التالية تُخرج 1 فقط عندما تكون جميع المدخلات 1؟",
+                options: ["OR", "AND", "NOT", "XOR"],
+                correctAnswer: 1,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 2,
+                text: "أي من التالي يعبر عن دائرة العاكس (NOT)؟",
+                options: ["تخرج نفس قيمة المدخل", "تخرج العكس من قيمة المدخل", "تخرج مجموعة المدخلات", "لا تخرج أي قيمة"],
+                correctAnswer: 1,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 3,
+                text: "أي من البوابات التالية تُخرج 1 عندما يكون هناك على الأقل مدخل 1؟",
+                options: ["OR", "AND", "NOT", "XOR"],
+                correctAnswer: 0,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 4,
+                text: "جدول الصواب (Truth Table) يُستخدم لـ:",
+                options: ["تخزين البيانات", "توضيح نواتج جميع الحالات الممكنة للمدخلات", "رسم الدوائر", "ترجمة البرامج"],
+                correctAnswer: 1,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 5,
+                text: "حقوق الصورة تعني:",
+                options: ["حق نسخ الكتب", "تسجيل براءات الاختراع", "كتابة المقالات", "منع تصوير الفرد دون إذنه"],
+                correctAnswer: 3,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 6,
+                text: "من أمثلة البيانات البيومترية:",
+                options: ["بصمة الإصبع", "رقم الهاتف", "البريد الإلكتروني", "العنوان"],
+                correctAnswer: 0,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 7,
+                text: "حقوق المؤلف تشمل:",
+                options: ["الكتب فقط", "الأبحاث العلمية فقط", "الاختراعات", "المصنفات الأدبية والفنية"],
+                correctAnswer: 3,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 8,
+                text: "مدة الحماية القانونية لنماذج المنفعة:",
+                options: ["5 سنوات", "10 سنوات", "15 سنة", "20 سنة"],
+                correctAnswer: 1,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 9,
+                text: "الذي يتحكم في الاتصال بين المكونات المادية والبرمجيات هو:",
+                options: ["المستخدم", "وحدة الإخراج", "نظام التشغيل", "وحدة الإدخال"],
+                correctAnswer: 2,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 10,
+                text: "الحقوق المالية للمؤلف تمنحه:",
+                options: ["الاستغلال الاقتصادي للمصنف", "الشهرة فقط", "التقدير الأدبي", "النشر المجاني"],
+                correctAnswer: 0,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 11,
+                text: "من صور انتهاك حقوق النشر:",
+                options: ["النشر بموافقة المؤلف", "الاستغلال غير المشروع", "التوثيق القانوني", "التسجيل الرسمي"],
+                correctAnswer: 1,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 12,
+                text: "الواجهة الأكثر استخدامًا لتوصيل الأجهزة الطرفية بالكمبيوتر هي:",
+                options: ["HDMI", "USB", "Ethernet", "Scanner"],
+                correctAnswer: 1,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 13,
+                text: "واجهة تسمح بنقل الفيديو والصوت والبيانات عبر كابل واحد هي:",
+                options: ["HDMI", "USB", "Ethernet", "Scanner"],
+                correctAnswer: 0,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 14,
+                text: "واجهة تستخدم في الشبكات المحلية السلكية هي:",
+                options: ["HDMI", "USB", "Ethernet", "Scanner"],
+                correctAnswer: 2,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 15,
+                text: "كل مما يلي يعد مثالاً على أجهزة إدخال عدا:",
+                options: ["لوحة المفاتيح", "الطابعة", "الماسح الضوئي", "الفأرة"],
+                correctAnswer: 1,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 16,
+                text: "من البرمجيات الخبيثة ويعمل على تكرار نفسه والانتشار عبر الإنترنت هو:",
+                options: ["حصان طروادة", "الدودة (Worm)", "برامج التجسس", "برامج الفدية"],
+                correctAnswer: 1,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 17,
+                text: "بوابة NOT تُعرف أيضًا باسم:",
+                options: ["دائرة الاقتران", "دائرة المعاكسة", "دائرة الاتصال", "دائرة الجمع"],
+                correctAnswer: 1,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 18,
+                text: "الوحدة المسئولة عن تنفيذ التعليمات والأوامر تسمى:",
+                options: ["وحدة التخزين", "وحدة التحكم", "وحدة الحساب والمنطق", "وحدة الإخراج"],
+                correctAnswer: 2,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 19,
+                text: "الرقم الثنائي (10110011) يعادل في النظام السادس عشر الرقم:",
+                options: ["3B", "3D", "5A", "E5"],
+                correctAnswer: 0,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 20,
+                text: "برنامج التشغيل يُعرف أيضًا باسم:",
+                options: ["Logic", "Driver", "Application", "Software"],
+                correctAnswer: 1,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 21,
+                text: "وحدة تخزين البرامج والبيانات مؤقتًا تسمى:",
+                options: ["RAM", "SSD", "ROM", "ALU"],
+                correctAnswer: 0,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 22,
+                text: "الجمع في الدوائر المنطقية تعمل على:",
+                options: ["الأرقام الثنائية", "الحروف", "الرموز فقط", "النصوص"],
+                correctAnswer: 0,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 23,
+                text: "وحدة تخزين البيانات على المدى الطويل تسمى:",
+                options: ["RAM", "وحدة التحكم", "التخزين الثانوي", "وحدة الإخراج"],
+                correctAnswer: 2,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 24,
+                text: "وظيفة نظام التشغيل تشمل:",
+                options: ["إدارة الملفات", "الكتابة على الورقة", "إدخال البيانات فقط", "توصيل الأجهزة فقط"],
+                correctAnswer: 0,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 25,
+                text: "عند جمع العددين (110) + (1100) في النظام الثنائي يكون الناتج:",
+                options: ["10011", "11100", "10010", "11111"],
+                correctAnswer: 2,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 26,
+                text: "أي من العناصر التالية ضروري لعرض الأحرف على شاشة الكمبيوتر:",
+                options: ["الخط فقط", "الترميز فقط", "الخط + الترميز", "النظام السداسي عشر"],
+                correctAnswer: 2,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 27,
+                text: "مكمل العشرة للعدد 635 في النظام العشري هو:",
+                options: ["365", "355", "375", "325"],
+                correctAnswer: 0,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 28,
+                text: "مكمل العشرة للعدد 71 في النظام العشري هو:",
+                options: ["18", "27", "29", "31"],
+                correctAnswer: 2,
+                difficulty: "hard",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 29,
+                text: "الذي يشير إليه المصطلح Hardware هو:",
+                options: ["البرمجيات", "البيانات الرقمية", "الأجهزة المادية", "التعليمات البرمجية"],
+                correctAnswer: 2,
+                difficulty: "easy",
+                userAnswer: null,
+                isCorrect: null
+            },
+            {
+                id: 30,
+                text: "عدد الاحتمالات الممكنة لتمثل 3 بتات هو:",
+                options: ["2", "4", "7", "8"],
+                correctAnswer: 3,
+                difficulty: "medium",
+                userAnswer: null,
+                isCorrect: null
+            }
+        ];
+
+        const scientificTerms = [
+            {
+                term: "الهاكر (المختص الذي يرتكب الاختراقات)",
+                definition: "المختص الذي يرتكب الاختراقات ويصل إلى النظام بشكل غير قانوني"
+            },
+            {
+                term: "حصان طروادة",
+                definition: "برنامج يظهر على أنه برنامج شرعي للتسلل إلى النظام والقيام بالهجمات بهدوء"
+            },
+            {
+                term: "الدودة (Worm)",
+                definition: "برنامج بنسخ نفسه وينتشر عبر الإنترنت، مثل الدودة مما يؤدي لتوسيع نطاق الإصابة"
+            },
+            {
+                term: "المصادقة",
+                definition: "العملية التي تتحقق من هوية المستخدم على الكمبيوتر أو الشبكة"
+            },
+            {
+                term: "كلمة مرور لمرة واحدة",
+                definition: "نوع من كلمات المرور يتغير على فترات منتظمة ويستخدم مرة واحدة فقط"
+            },
+            {
+                term: "عملية التجريد",
+                definition: "تطلق عليها عملية استخلاص البيانات المهمة"
+            },
+            {
+                term: "جدار الحماية",
+                definition: "نظام يثبت عند نقاط دخول الشبكة لمنع الوصول غير المصرح به ولحماية البيانات"
+            },
+            {
+                term: "سياسة أمن المعلومات",
+                definition: "مجموعة من القواعد والإرشادات الأساسية التي تحدد كيفية حماية المعلومات"
+            },
+            {
+                term: "معايير الأمان",
+                definition: "جزء من سياسة أمن المعلومات يحدد القواعد اللازمة لتطبيق السياسة عمليًا"
+            },
+            {
+                term: "الانتحال الشخصي",
+                definition: "النظام بأنك شخص آخر للحصول على المعلومات"
+            },
+            {
+                term: "البت (Bit)",
+                definition: "أصغر وحدة للمعلومات ولها حالتان فقط"
+            },
+            {
+                term: "النظام العشري",
+                definition: "النظام الذي يستخدم عشرة أرقام من 0 إلى 9 لتسهيل الأعداد"
+            },
+            {
+                term: "النظام السادس عشر",
+                definition: "طريقة لتسهيل الأرقام باستخدام الأرقام من 0 إلى 9 والأحرف الأبجدية من A إلى F"
+            },
+            {
+                term: "الخط (Font)",
+                definition: "شكل الأحرف المقابلة لرموز الأحرف"
+            },
+            {
+                term: "المعلومات الأولية",
+                definition: "المعلومات التي تم الحصول عليها مباشرة من التجربة أو البحث أو التجارب الشخصية"
+            },
+            {
+                term: "كود ASCII",
+                definition: "الترميز الذي يدعم فقط الأحرف الإنجليزية والأرقام والرموز وأحرف التحكم"
+            },
+            {
+                term: "معيار Unicode",
+                definition: "ترميز الأحرف الذي يجمع الأحرف من جميع أنحاء العالم في رمز حرف واحد"
+            },
+            {
+                term: "الجمع والطرح الثنائي",
+                definition: "طريقة التعامل مع الأرقام الثنائية خانة بخانة أثناء العمليات الحسابية"
+            },
+            {
+                term: "المكمل للعشرة",
+                definition: "المكمل الذي يتم بعد إضافة 1 إلى المكمل التسعة"
+            },
+            {
+                term: "مكمل الآحاد",
+                definition: "المكمل الذي يتم عن طريق قلب كل بت فقط دون إضافة 1"
+            },
+            {
+                term: "استخدام المتعاملات",
+                definition: "العملية التي تستخدم لتسهيل الأرقام السالبة في أجهزة الكمبيوتر"
+            },
+            {
+                term: "مزج الألوان الجمعي",
+                definition: "طريقة لتسهيل الألوان عن طريق الجمع بين الألوان الأساسية للضوء"
+            },
+            {
+                term: "نصف المجمع (Half Adder)",
+                definition: "دارة منطقية تجمع بتين وتنتج ناتجين هما المجموع والحمل"
+            },
+            {
+                term: "الشاشة",
+                definition: "تعتبر من المكونات المادية وتستخدم كوحدة إخراج"
+            }
+        ];
+
+        // ترتيب الأسئلة حسب الصعوبة (سهل، متوسط، صعب)
+        function sortQuestionsByDifficulty(questions) {
+            const difficultyOrder = { easy: 1, medium: 2, hard: 3 };
+            return [...questions].sort((a, b) => difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]);
+        }
+
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // ترتيب الأسئلة حسب الصعوبة
+            const sortedTrueFalseQuestions = sortQuestionsByDifficulty(trueFalseQuestions);
+            const sortedMultipleChoiceQuestions = sortQuestionsByDifficulty(multipleChoiceQuestions);
+            
+            // عرض أسئلة صح وغلط
+            displayTrueFalseQuestions(sortedTrueFalseQuestions);
+            
+            // عرض أسئلة اختيار من متعدد
+            displayMultipleChoiceQuestions(sortedMultipleChoiceQuestions);
+            
+            // عرض المصطلحات العلمية
+            displayScientificTerms(scientificTerms);
+            
+            // تحديث عدادات التقدم
+            updateProgressCounters();
+            
+            // إعداد أحداث التبويبات
+            setupTabs();
+            
+            // إعداد زر إعادة تعيين الإجابات
+            setupResetButton();
+        });
+
+        // عرض أسئلة صح وغلط
+        function displayTrueFalseQuestions(questions) {
+            const container = document.getElementById('true-false-questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach(question => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                
+                // إضافة شارة الصعوبة
+                const difficultyBadge = document.createElement('div');
+                difficultyBadge.className = `difficulty-badge ${question.difficulty}`;
+                difficultyBadge.textContent = question.difficulty === 'easy' ? 'سهل' : 
+                                            question.difficulty === 'medium' ? 'متوسط' : 'صعب';
+                
+                // رقم السؤال
+                const questionNumber = document.createElement('div');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = question.id;
+                
+                // نص السؤال
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = question.text;
+                
+                // خيارات الصح والخطأ
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'true-false-options';
+                
+                const trueButton = document.createElement('div');
+                trueButton.className = `true-btn ${question.userAnswer === true ? 'selected' : ''}`;
+                trueButton.innerHTML = '<i class="fas fa-check"></i> صح';
+                trueButton.dataset.questionId = question.id;
+                trueButton.dataset.answer = true;
+                
+                const falseButton = document.createElement('div');
+                falseButton.className = `false-btn ${question.userAnswer === false ? 'selected' : ''}`;
+                falseButton.innerHTML = '<i class="fas fa-times"></i> غلط';
+                falseButton.dataset.questionId = question.id;
+                falseButton.dataset.answer = false;
+                
+                // عرض النتيجة إذا تمت الإجابة
+                let resultIndicator = '';
+                if (question.userAnswer !== null) {
+                    const resultDiv = document.createElement('div');
+                    resultDiv.style.marginTop = '15px';
+                    resultDiv.style.padding = '10px';
+                    resultDiv.style.borderRadius = '5px';
+                    resultDiv.style.fontWeight = 'bold';
+                    resultDiv.style.fontSize = '1.1rem';
+                    
+                    if (question.isCorrect) {
+                        resultDiv.style.backgroundColor = 'rgba(46, 204, 113, 0.2)';
+                        resultDiv.style.color = '#155724';
+                        resultDiv.innerHTML = '<i class="fas fa-check-circle"></i> إجابة صحيحة';
+                    } else {
+                        resultDiv.style.backgroundColor = 'rgba(231, 76, 60, 0.2)';
+                        resultDiv.style.color = '#721c24';
+                        resultDiv.innerHTML = `<i class="fas fa-times-circle"></i> إجابة خاطئة - الإجابة الصحيحة هي: ${question.correctAnswer ? 'صح' : 'غلط'}`;
+                    }
+                    
+                    optionsContainer.appendChild(resultDiv);
+                }
+                
+                // أحداث النقر على الخيارات
+                trueButton.addEventListener('click', () => handleTrueFalseAnswer(question.id, true));
+                falseButton.addEventListener('click', () => handleTrueFalseAnswer(question.id, false));
+                
+                optionsContainer.appendChild(trueButton);
+                optionsContainer.appendChild(falseButton);
+                
+                questionCard.appendChild(difficultyBadge);
+                questionCard.appendChild(questionNumber);
+                questionCard.appendChild(questionText);
+                questionCard.appendChild(optionsContainer);
+                
+                container.appendChild(questionCard);
+            });
+        }
+
+        // عرض أسئلة اختيار من متعدد
+        function displayMultipleChoiceQuestions(questions) {
+            const container = document.getElementById('multiple-choice-questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach(question => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                
+                // إضافة شارة الصعوبة
+                const difficultyBadge = document.createElement('div');
+                difficultyBadge.className = `difficulty-badge ${question.difficulty}`;
+                difficultyBadge.textContent = question.difficulty === 'easy' ? 'سهل' : 
+                                            question.difficulty === 'medium' ? 'متوسط' : 'صعب';
+                
+                // رقم السؤال
+                const questionNumber = document.createElement('div');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = question.id;
+                
+                // نص السؤال
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = question.text;
+                
+                // خيارات الإجابة
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'answers-container';
+                
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'answer-option';
+                    
+                    // تحديد إذا كانت هذه هي الإجابة المختارة أو الصحيحة
+                    if (question.userAnswer === index) {
+                        optionElement.classList.add(question.isCorrect ? 'correct' : 'incorrect');
+                    }
+                    
+                    optionElement.innerHTML = `<strong>${String.fromCharCode(65 + index)}.</strong> ${option}`;
+                    optionElement.dataset.questionId = question.id;
+                    optionElement.dataset.optionIndex = index;
+                    
+                    optionElement.addEventListener('click', () => handleMultipleChoiceAnswer(question.id, index));
+                    
+                    optionsContainer.appendChild(optionElement);
+                });
+                
+                // عرض النتيجة إذا تمت الإجابة
+                if (question.userAnswer !== null) {
+                    const resultDiv = document.createElement('div');
+                    resultDiv.style.marginTop = '15px';
+                    resultDiv.style.padding = '10px';
+                    resultDiv.style.borderRadius = '5px';
+                    resultDiv.style.fontWeight = 'bold';
+                    resultDiv.style.fontSize = '1.1rem';
+                    
+                    if (question.isCorrect) {
+                        resultDiv.style.backgroundColor = 'rgba(46, 204, 113, 0.2)';
+                        resultDiv.style.color = '#155724';
+                        resultDiv.innerHTML = '<i class="fas fa-check-circle"></i> إجابة صحيحة';
+                    } else {
+                        const correctOption = question.options[question.correctAnswer];
+                        resultDiv.style.backgroundColor = 'rgba(231, 76, 60, 0.2)';
+                        resultDiv.style.color = '#721c24';
+                        resultDiv.innerHTML = `<i class="fas fa-times-circle"></i> إجابة خاطئة - الإجابة الصحيحة هي: <strong>${String.fromCharCode(65 + question.correctAnswer)}. ${correctOption}</strong>`;
+                    }
+                    
+                    optionsContainer.appendChild(resultDiv);
+                }
+                
+                questionCard.appendChild(difficultyBadge);
+                questionCard.appendChild(questionNumber);
+                questionCard.appendChild(questionText);
+                questionCard.appendChild(optionsContainer);
+                
+                container.appendChild(questionCard);
+            });
+        }
+
+        // عرض المصطلحات العلمية
+        function displayScientificTerms(terms) {
+            const container = document.getElementById('scientific-terms-container');
+            container.innerHTML = '';
+            
+            terms.forEach((term, index) => {
+                const termElement = document.createElement('div');
+                termElement.className = 'term-item';
+                
+                const termTitle = document.createElement('div');
+                termTitle.className = 'term';
+                termTitle.innerHTML = `<span class="question-number" style="display: inline-block; margin-left: 10px;">${index + 1}</span> ${term.term}`;
+                
+                const termDefinition = document.createElement('div');
+                termDefinition.className = 'definition';
+                termDefinition.textContent = term.definition;
+                
+                termElement.appendChild(termTitle);
+                termElement.appendChild(termDefinition);
+                
+                container.appendChild(termElement);
+            });
+        }
+
+        // معالجة إجابة سؤال صح وغلط
+        function handleTrueFalseAnswer(questionId, userAnswer) {
+            const question = trueFalseQuestions.find(q => q.id === questionId);
+            
+            // إذا كان السؤال قد تمت الإجابة عليه بالفعل، لا تفعل شيئاً
+            if (question.userAnswer !== null) return;
+            
+            question.userAnswer = userAnswer;
+            question.isCorrect = (userAnswer === question.correctAnswer);
+            
+            // إعادة عرض الأسئلة
+            const sortedTrueFalseQuestions = sortQuestionsByDifficulty(trueFalseQuestions);
+            displayTrueFalseQuestions(sortedTrueFalseQuestions);
+            
+            // تحديث العدادات
+            updateProgressCounters();
+        }
+
+        // معالجة إجابة سؤال اختيار من متعدد
+        function handleMultipleChoiceAnswer(questionId, userAnswerIndex) {
+            const question = multipleChoiceQuestions.find(q => q.id === questionId);
+            
+            // إذا كان السؤال قد تمت الإجابة عليه بالفعل، لا تفعل شيئاً
+            if (question.userAnswer !== null) return;
+            
+            question.userAnswer = userAnswerIndex;
+            question.isCorrect = (userAnswerIndex === question.correctAnswer);
+            
+            // إعادة عرض الأسئلة
+            const sortedMultipleChoiceQuestions = sortQuestionsByDifficulty(multipleChoiceQuestions);
+            displayMultipleChoiceQuestions(sortedMultipleChoiceQuestions);
+            
+            // تحديث العدادات
+            updateProgressCounters();
+        }
+
+        // تحديث عدادات التقدم
+        function updateProgressCounters() {
+            const totalQuestions = trueFalseQuestions.length + multipleChoiceQuestions.length;
+            const answeredQuestions = 
+                trueFalseQuestions.filter(q => q.userAnswer !== null).length + 
+                multipleChoiceQuestions.filter(q => q.userAnswer !== null).length;
+            const correctAnswers = 
+                trueFalseQuestions.filter(q => q.isCorrect === true).length + 
+                multipleChoiceQuestions.filter(q => q.isCorrect === true).length;
+            
+            document.getElementById('total-questions').textContent = totalQuestions;
+            document.getElementById('answered-questions').textContent = answeredQuestions;
+            document.getElementById('correct-answers').textContent = correctAnswers;
+        }
+
+        // إعداد التبويبات
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.dataset.tab;
+                    
+                    // إزالة النشاط من جميع التبويبات
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // إضافة النشاط للتبويب المحدد
+                    tab.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        }
+
+        // إعداد زر إعادة تعيين الإجابات
+        function setupResetButton() {
+            // إنشاء زر إعادة التعيين
+            const resetButton = document.createElement('button');
+            resetButton.innerHTML = '<i class="fas fa-redo-alt"></i> إعادة تعيين جميع الإجابات';
+            resetButton.style.position = 'fixed';
+            resetButton.style.bottom = '100px';
+            resetButton.style.left = '20px';
+            resetButton.style.zIndex = '99';
+            resetButton.style.padding = '12px 20px';
+            resetButton.style.backgroundColor = 'var(--accent-color)';
+            resetButton.style.color = 'white';
+            resetButton.style.border = 'none';
+            resetButton.style.borderRadius = '50px';
+            resetButton.style.fontWeight = 'bold';
+            resetButton.style.fontSize = '1rem';
+            resetButton.style.cursor = 'pointer';
+            resetButton.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.2)';
+            resetButton.style.transition = 'all 0.3s ease';
+            
+            resetButton.addEventListener('mouseenter', () => {
+                resetButton.style.transform = 'scale(1.05)';
+                resetButton.style.boxShadow = '0 6px 15px rgba(0, 0, 0, 0.3)';
+            });
+            
+            resetButton.addEventListener('mouseleave', () => {
+                resetButton.style.transform = 'scale(1)';
+                resetButton.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.2)';
+            });
+            
+            resetButton.addEventListener('click', () => {
+                if (confirm('هل تريد إعادة تعيين جميع الإجابات؟')) {
+                    // إعادة تعيين إجابات أسئلة صح وغلط
+                    trueFalseQuestions.forEach(question => {
+                        question.userAnswer = null;
+                        question.isCorrect = null;
+                    });
+                    
+                    // إعادة تعيين إجابات أسئلة اختيار من متعدد
+                    multipleChoiceQuestions.forEach(question => {
+                        question.userAnswer = null;
+                        question.isCorrect = null;
+                    });
+                    
+                    // إعادة عرض الأسئلة
+                    const sortedTrueFalseQuestions = sortQuestionsByDifficulty(trueFalseQuestions);
+                    const sortedMultipleChoiceQuestions = sortQuestionsByDifficulty(multipleChoiceQuestions);
+                    
+                    displayTrueFalseQuestions(sortedTrueFalseQuestions);
+                    displayMultipleChoiceQuestions(sortedMultipleChoiceQuestions);
+                    
+                    // تحديث العدادات
+                    updateProgressCounters();
+                    
+                    alert('تم إعادة تعيين جميع الإجابات بنجاح!');
+                }
+            });
+            
+            document.body.appendChild(resetButton);
+        }
+    </script>
+</body>
+</html>
